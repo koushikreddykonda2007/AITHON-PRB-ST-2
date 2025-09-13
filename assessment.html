@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Assessment for {{ topic }}</h1>
+    </header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/upload">Upload Content</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+    <main>
+        <form method="POST" action="/submit_assessment">
+            {% for i, q in enumerate(questions) %}
+                <div>
+                    <p>{{ q.question }}</p>
+                    {% for opt in q.options %}
+                        <input type="radio" name="answer_{{ i }}" value="{{ opt }}" required> {{ opt }}<br>
+                    {% endfor %}
+                    <input type="hidden" name="correct_{{ i }}" value="{{ q.answer }}">
+                </div>
+            {% endfor %}
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+</body>
+</html>

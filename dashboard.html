@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Performance Analytics</h1>
+    </header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/upload">Upload Content</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+    <main>
+        <canvas id="performanceChart" width="400" height="200"></canvas>
+        <h2>Recommendations</h2>
+        <p>{{ recommendations }}</p>
+        <script>
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: {{ topics | tojson }},
+                    datasets: [{
+                        label: 'Scores',
+                        data: {{ scores | tojson }},
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
+    </main>
+</body>
+</html>
